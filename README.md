@@ -22,7 +22,7 @@ git switch main
 setup.bat
 ```
 
-`setup.bat` 실행 후에는 `config.json`을 개인 계정으로 수정하고, `npm.cmd run auth:gmail`, `profile-login-test.bat`, `npm.cmd run setup:check` 순서로 확인합니다.
+`setup.bat` 실행 후에는 `config.json`을 개인 계정으로 수정하고, `import-gmail.bat`, `npm.cmd run auth:gmail`, `profile-login-test.bat`, `npm.cmd run setup:check` 순서로 확인합니다.
 
 ## 실행
 
@@ -44,6 +44,8 @@ setup.bat
 
 `gmail.client_id`와 `gmail.client_secret`은 이메일 주소가 아니라 Google Cloud Console에서 `Gmail API`용 OAuth Client를 만들 때 발급받는 값입니다. 자세한 절차는 [초기 세팅 가이드](docs/SETUP.md)를 확인하세요.
 
+Google Cloud에서 `Download JSON`으로 받은 파일은 직접 복사하지 않고 `import-gmail.bat`으로 자동 입력할 수 있습니다.
+
 `config.json`에는 비밀번호와 secret이 들어가므로 GitHub에 올리지 않습니다.
 
 환경변수는 `config.json`보다 우선합니다.
@@ -57,6 +59,14 @@ set BASE_URL=https://your-office-site.example.com
 ## Gmail API OTP
 
 최초 1회 Gmail API 권한 승인이 필요합니다.
+
+먼저 Google Cloud에서 받은 OAuth JSON을 가져옵니다.
+
+```bat
+import-gmail.bat
+```
+
+JSON 파일을 `import-gmail.bat` 위로 드래그해도 됩니다.
 
 ```bat
 npm.cmd run auth:gmail

@@ -9,6 +9,7 @@
     "check": "node --check src/punch.js",
     "test:time": "node scripts/test-time-utils.js",
     "setup:check": "node scripts/setup-check.js",
+    "import:gmail": "node tools/import-google-credentials.js",
     "auth:gmail": "node tools/gmail-api-otp.js --auth-only",
     "profile:login": "set PERSISTENT_PROFILE=1&& set LOGIN_ONLY=1&& set HEADLESS=0&& set OTP_SOURCE=api&& node src/punch.js",
     "profile:status": "node tools/profile-session.js status",

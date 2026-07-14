@@ -99,10 +99,11 @@ echo   초기 설정이 완료되었습니다.
 echo.
 echo   다음 순서로 개인 설정을 완료하세요.
 echo.
-echo   1. config.json을 열어서 본인 Google 계정/OAuth 정보를 입력
-echo   2. Gmail API 최초 승인: npm.cmd run auth:gmail
-echo   3. 로그인 테스트: profile-login-test.bat
-echo   4. 설정 점검: npm.cmd run setup:check
+echo   1. config.json을 열어서 본인 Google 계정/사이트 정보를 입력
+echo   2. Gmail OAuth JSON 자동 입력: import-gmail.bat
+echo   3. Gmail API 최초 승인: npm.cmd run auth:gmail
+echo   4. 로그인 테스트: profile-login-test.bat
+echo   5. 설정 점검: npm.cmd run setup:check
 echo.
 echo   실제 실행:
 echo   - 출근: in.bat

@@ -4,6 +4,10 @@ node_modules/
 .codex/
 config.json
 config.local.json
+credentials.json
+client_secret*.json
+oauth*.json
+google-credentials*.json
 .env
 .env.local
 .env.production

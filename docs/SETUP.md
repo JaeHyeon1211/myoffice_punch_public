@@ -77,8 +77,8 @@ PowerShell에서 `npm` 실행 정책 오류가 나면 `npm` 대신 `npm.cmd`를 
 
 | 위치 | 의미 | 어디서 확인하나 |
 | --- | --- | --- |
-| `gmail.client_id` | Gmail API를 읽기 위한 Google OAuth 앱 ID | Google Cloud Console에서 발급 |
-| `gmail.client_secret` | 위 OAuth 앱의 secret | Google Cloud Console에서 발급 |
+| `gmail.client_id` | Gmail API를 읽기 위한 Google OAuth 앱 ID | Google Cloud Console에서 받은 JSON에서 자동 입력 |
+| `gmail.client_secret` | 위 OAuth 앱의 secret | Google Cloud Console에서 받은 JSON에서 자동 입력 |
 | `gmail.redirect_uris` | OAuth 승인 후 돌아올 로컬 주소 | 기본값 `http://localhost:53210` 유지 |
 | `account.google_email` | 실제 출퇴근 사이트에 Google 로그인할 이메일 | 본인 회사 Google 계정 |
 | `account.google_password` | 위 Google 계정 비밀번호 | 본인이 로그인할 때 쓰는 비밀번호 |
@@ -105,6 +105,7 @@ PowerShell에서 `npm` 실행 정책 오류가 나면 `npm` 대신 `npm.cmd`를 
 OTP 메일을 Gmail 화면이 아니라 Gmail API로 읽기 위해 최초 1회 Google Cloud 설정이 필요합니다.
 
 `gmail.client_id`와 `gmail.client_secret`은 Gmail 계정에서 바로 보는 값이 아닙니다. Google Cloud Console에서 본인 계정용 OAuth 앱을 만들면 발급됩니다.
+직접 복사하지 않고, Google Cloud에서 받은 JSON 파일을 `import-gmail.bat`으로 가져오면 됩니다.
 
 ### 4-1. Google Cloud 프로젝트 만들기
 
@@ -132,8 +133,8 @@ OTP 메일을 Gmail 화면이 아니라 Gmail API로 읽기 위해 최초 1회 G
 2. `Create Credentials` → `OAuth client ID`를 선택합니다.
 3. Application type은 반드시 `Desktop app`을 선택합니다.
 4. 이름은 예를 들어 `myoffice-punch-desktop`으로 입력합니다.
-5. 생성 후 표시되는 `Client ID`를 `gmail.client_id`에 입력합니다.
-6. 표시되는 `Client secret`을 `gmail.client_secret`에 입력합니다.
+5. 생성 후 `Download JSON`을 눌러 OAuth JSON 파일을 다운로드합니다.
+6. 받은 파일 이름은 보통 `client_secret_...json` 형태입니다.
 
 `Download JSON`을 눌러 받은 파일을 열어도 같은 값을 볼 수 있습니다. JSON 안에서는 보통 아래처럼 들어 있습니다.
 
@@ -147,7 +148,37 @@ OTP 메일을 Gmail 화면이 아니라 Gmail API로 읽기 위해 최초 1회 G
 }
 ```
 
-이 중 `client_id`, `client_secret`만 `config.json`의 `gmail` 항목에 복사합니다. `redirect_uris`는 이 프로젝트의 기본값인 `http://localhost:53210`을 유지합니다.
+이 중 `client_id`, `client_secret`을 `import-gmail.bat`이 `config.json`의 `gmail` 항목에 자동 입력합니다.
+`redirect_uris`는 이 프로젝트의 기본값인 `http://localhost:53210`을 유지합니다.
+
+### 4-5. OAuth JSON 자동 입력
+
+다운로드한 JSON 파일을 아래 둘 중 편한 방식으로 가져옵니다.
+
+방법 A:
+
+1. 다운로드한 `client_secret_...json` 파일을 프로젝트 폴더에 둡니다.
+2. `import-gmail.bat`을 실행합니다.
+
+방법 B:
+
+1. 다운로드한 JSON 파일을 `import-gmail.bat` 파일 위로 드래그합니다.
+
+성공하면 `config.json`의 아래 값이 자동으로 채워집니다.
+
+```json
+"gmail": {
+  "client_id": "...apps.googleusercontent.com",
+  "client_secret": "...",
+  "redirect_uris": ["http://localhost:53210"]
+}
+```
+
+명령어로 실행하고 싶으면 아래도 가능합니다.
+
+```bat
+npm.cmd run import:gmail -- "%USERPROFILE%\Downloads\client_secret_파일명.json"
+```
 
 참고 공식 문서:
 
