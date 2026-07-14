@@ -1,0 +1,26 @@
+{
+  "name": "myoffice-punch-public",
+  "version": "1.0.0",
+  "description": "Office punch-in/out automation",
+  "main": "src/punch.js",
+  "scripts": {
+    "punch:in": "set PERSISTENT_PROFILE=1&& set OTP_SOURCE=api&& set HEADLESS=0&& set PUNCH_MODE=in&& node src/punch.js",
+    "punch:out": "set PERSISTENT_PROFILE=1&& set OTP_SOURCE=api&& set HEADLESS=0&& set PUNCH_MODE=out&& node src/punch.js",
+    "check": "node --check src/punch.js",
+    "test:time": "node scripts/test-time-utils.js",
+    "setup:check": "node scripts/setup-check.js",
+    "auth:gmail": "node tools/gmail-api-otp.js --auth-only",
+    "profile:login": "set PERSISTENT_PROFILE=1&& set LOGIN_ONLY=1&& set HEADLESS=0&& set OTP_SOURCE=api&& node src/punch.js",
+    "profile:status": "node tools/profile-session.js status",
+    "profile:logout": "node tools/profile-session.js logout",
+    "cleanup:logs": "node scripts/cleanup-logs.js --days=30",
+    "cleanup:logs:dry": "node scripts/cleanup-logs.js --days=30 --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "googleapis": "^160.0.0",
+    "playwright": "^1.55.1"
+  }
+}

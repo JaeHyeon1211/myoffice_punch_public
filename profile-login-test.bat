@@ -1,0 +1,11 @@
+@echo off
+setlocal
+if not defined PW_CHANNEL set PW_CHANNEL=chrome
+if not defined HEADLESS set HEADLESS=0
+if not defined NAV_TIMEOUT set NAV_TIMEOUT=3000
+if not defined OTP_WAIT set OTP_WAIT=120000
+if not defined OTP_SOURCE set OTP_SOURCE=api
+set PERSISTENT_PROFILE=1
+set LOGIN_ONLY=1
+node src\punch.js
+endlocal

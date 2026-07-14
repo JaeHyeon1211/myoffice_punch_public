@@ -1,0 +1,5 @@
+@echo off
+setlocal
+set HEADLESS=0
+call "%~dp0in.bat"
+endlocal

@@ -1,0 +1,16 @@
+{
+  "gmail": {
+    "client_id": "YOUR_GOOGLE_OAUTH_CLIENT_ID",
+    "client_secret": "YOUR_GOOGLE_OAUTH_CLIENT_SECRET",
+    "redirect_uris": ["http://localhost:53210"]
+  },
+  "account": {
+    "google_email": "your.email@example.com",
+    "google_password": "YOUR_GOOGLE_PASSWORD"
+  },
+  "site": {
+    "base_url": "https://your-office-site.example.com",
+    "login_button_text": "YOUR_OFFICE_GOOGLE_LOGIN_BUTTON_TEXT",
+    "dashboard_title": "YOUR_OFFICE_DASHBOARD_TITLE"
+  }
+}
